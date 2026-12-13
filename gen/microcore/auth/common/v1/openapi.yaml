@@ -1,0 +1,1176 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: Microcore Auth Service
+    description: Centralized authorization and access control for the Microcore platform. Provides RBAC, policy enforcement, session governance, MFA requirements, and JWT and service token validation across distributed services.
+    contact:
+        name: Microcore
+        url: https://microcore.dev
+        email: root@microcore.dev
+    version: 1.0.0
+servers:
+    - url: http://localhost:11100
+      description: Local development server
+paths:
+    /auth/v1/policies:
+        post:
+            tags:
+                - PoliciesService
+            summary: Create policy
+            operationId: PoliciesService_CreatePolicy
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreatePolicyRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreatePolicyResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /auth/v1/policies/search:
+        post:
+            tags:
+                - PoliciesService
+            summary: Search policies
+            operationId: PoliciesService_SearchPolicies
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SearchPoliciesRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SearchPoliciesResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /auth/v1/policies/{id}:
+        delete:
+            tags:
+                - PoliciesService
+            summary: Delete policy
+            operationId: PoliciesService_DeletePolicy
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - PoliciesService
+            summary: Update policy
+            operationId: PoliciesService_UpdatePolicy
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdatePolicyRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /auth/v1/roles:
+        post:
+            tags:
+                - RolesService
+            summary: Create role
+            operationId: RolesService_CreateRole
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateRoleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateRoleResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /auth/v1/roles/authorize:
+        post:
+            tags:
+                - RolesService
+            summary: Authorize role
+            operationId: RolesService_AuthorizeRole
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/AuthorizeRoleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/AuthorizeRoleResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /auth/v1/roles/rules:
+        post:
+            tags:
+                - RolesService
+            summary: Create rule
+            operationId: RolesService_CreateRule
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateRuleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateRuleResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /auth/v1/roles/rules/search:
+        post:
+            tags:
+                - RolesService
+            summary: Search rules
+            operationId: RolesService_SearchRules
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SearchRulesRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SearchRulesResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /auth/v1/roles/rules/{id}:
+        delete:
+            tags:
+                - RolesService
+            summary: Delete rule
+            operationId: RolesService_DeleteRule
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - RolesService
+            summary: Update rule
+            operationId: RolesService_UpdateRule
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateRuleRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /auth/v1/roles/search:
+        post:
+            tags:
+                - RolesService
+            summary: Search roles
+            operationId: RolesService_SearchRoles
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SearchRolesRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SearchRolesResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /auth/v1/roles/{id}:
+        delete:
+            tags:
+                - RolesService
+            summary: Delete role
+            operationId: RolesService_DeleteRole
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - RolesService
+            summary: Update role
+            operationId: RolesService_UpdateRole
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateRoleRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /auth/v1/sessions:
+        get:
+            tags:
+                - SessionsService
+            summary: List account sessions
+            operationId: SessionsService_ListSessions
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListSessionsResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /auth/v1/sessions/terminate:
+        post:
+            tags:
+                - SessionsService
+            summary: Terminate current session
+            operationId: SessionsService_TerminateCurrentSession
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /auth/v1/sessions/terminate/account:
+        post:
+            tags:
+                - SessionsService
+            summary: Terminate account sessions
+            operationId: SessionsService_TerminateAccountSessions
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /auth/v1/sessions/terminate/device:
+        post:
+            tags:
+                - SessionsService
+            summary: Terminate target session
+            operationId: SessionsService_TerminateTargetSession
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/TerminateTargetSessionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /auth/v1/tokens:
+        post:
+            tags:
+                - TokensService
+            summary: Issues an access/refresh token pair on primary authentication
+            operationId: TokensService_IssueTokens
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/IssueTokensRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/IssueTokensResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /auth/v1/tokens/parse:
+        get:
+            tags:
+                - TokensService
+            summary: Parse token
+            operationId: TokensService_ParseToken
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ParseTokenResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /auth/v1/tokens/renew:
+        post:
+            tags:
+                - TokensService
+            summary: Renew tokens
+            operationId: TokensService_RenewTokens
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/RenewTokensRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RenewTokensResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+            security:
+                - {}
+    /auth/v1/tokens/service:
+        post:
+            tags:
+                - TokensService
+            summary: Issue service token
+            operationId: TokensService_IssueServiceToken
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/IssueServiceTokenRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/IssueServiceTokenResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /auth/v1/tokens/service/search:
+        post:
+            tags:
+                - TokensService
+            summary: Search service tokens
+            operationId: TokensService_SearchServiceTokens
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SearchServiceTokensRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SearchServiceTokensResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /auth/v1/tokens/service/{id}:
+        delete:
+            tags:
+                - TokensService
+            summary: Delete service token
+            operationId: TokensService_DeleteServiceToken
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+components:
+    schemas:
+        AuthorizeRoleRequest:
+            required:
+                - service
+                - namespace
+                - resource
+                - action
+            type: object
+            properties:
+                service:
+                    type: string
+                namespace:
+                    type: string
+                resource:
+                    type: string
+                action:
+                    type: string
+        AuthorizeRoleResponse:
+            type: object
+            properties:
+                token:
+                    $ref: '#/components/schemas/Token'
+        CreatePolicyRequest:
+            required:
+                - service
+                - namespace
+                - resource
+                - action
+                - access
+                - requireMfa
+                - tokenType
+            type: object
+            properties:
+                service:
+                    type: string
+                namespace:
+                    type: string
+                resource:
+                    type: string
+                action:
+                    type: string
+                access:
+                    enum:
+                        - POLICY_ACCESS_UNSPECIFIED
+                        - POLICY_ACCESS_PUBLIC
+                        - POLICY_ACCESS_PROTECTED
+                    type: string
+                    format: enum
+                requireMfa:
+                    enum:
+                        - POLICY_REQUIRE_MFA_UNSPECIFIED
+                        - POLICY_REQUIRE_MFA_YES
+                        - POLICY_REQUIRE_MFA_NO
+                    type: string
+                    format: enum
+                tokenType:
+                    enum:
+                        - POLICY_TOKEN_TYPE_UNSPECIFIED
+                        - POLICY_TOKEN_TYPE_ACCOUNT
+                        - POLICY_TOKEN_TYPE_SERVICE
+                        - POLICY_TOKEN_TYPE_ANY
+                    type: string
+                    format: enum
+        CreatePolicyResponse:
+            type: object
+            properties:
+                policy:
+                    $ref: '#/components/schemas/Policy'
+        CreateRoleRequest:
+            required:
+                - id
+                - name
+                - description
+                - isSystem
+                - isService
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                description:
+                    type: string
+                isSystem:
+                    type: boolean
+                isService:
+                    type: boolean
+        CreateRoleResponse:
+            type: object
+            properties:
+                role:
+                    $ref: '#/components/schemas/Role'
+        CreateRuleRequest:
+            required:
+                - roleId
+                - service
+                - namespace
+                - resource
+                - action
+            type: object
+            properties:
+                roleId:
+                    type: string
+                service:
+                    type: string
+                namespace:
+                    type: string
+                resource:
+                    type: string
+                action:
+                    type: string
+        CreateRuleResponse:
+            type: object
+            properties:
+                rule:
+                    $ref: '#/components/schemas/Rule'
+        GoogleProtobufAny:
+            type: object
+            properties:
+                '@type':
+                    type: string
+                    description: The type of the serialized message.
+            additionalProperties: true
+            description: Contains an arbitrary serialized message along with a @type that describes the type of the serialized message.
+        IssueServiceTokenRequest:
+            required:
+                - name
+                - roles
+                - description
+            type: object
+            properties:
+                name:
+                    type: string
+                roles:
+                    type: array
+                    items:
+                        type: string
+                description:
+                    type: string
+        IssueServiceTokenResponse:
+            type: object
+            properties:
+                secret:
+                    type: string
+                token:
+                    $ref: '#/components/schemas/ServiceToken'
+        IssueTokensRequest:
+            required:
+                - accountId
+                - roles
+                - mfaRequired
+                - device
+            type: object
+            properties:
+                accountId:
+                    type: string
+                roles:
+                    type: array
+                    items:
+                        type: string
+                mfaRequired:
+                    type: boolean
+                device:
+                    type: string
+                metadata:
+                    $ref: '#/components/schemas/SessionMetadata'
+        IssueTokensResponse:
+            type: object
+            properties:
+                access:
+                    type: string
+                refresh:
+                    type: string
+                mfaRequired:
+                    type: boolean
+                newDevice:
+                    type: boolean
+        ListSessionsResponse:
+            type: object
+            properties:
+                sessions:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Session'
+        ParseTokenResponse:
+            type: object
+            properties:
+                token:
+                    $ref: '#/components/schemas/Token'
+        Policy:
+            type: object
+            properties:
+                access:
+                    enum:
+                        - POLICY_ACCESS_UNSPECIFIED
+                        - POLICY_ACCESS_PUBLIC
+                        - POLICY_ACCESS_PROTECTED
+                    type: string
+                    format: enum
+                requireMfa:
+                    enum:
+                        - POLICY_REQUIRE_MFA_UNSPECIFIED
+                        - POLICY_REQUIRE_MFA_YES
+                        - POLICY_REQUIRE_MFA_NO
+                    type: string
+                    format: enum
+                tokenType:
+                    enum:
+                        - POLICY_TOKEN_TYPE_UNSPECIFIED
+                        - POLICY_TOKEN_TYPE_ACCOUNT
+                        - POLICY_TOKEN_TYPE_SERVICE
+                        - POLICY_TOKEN_TYPE_ANY
+                    type: string
+                    format: enum
+        RenewTokensRequest:
+            required:
+                - refreshToken
+            type: object
+            properties:
+                refreshToken:
+                    type: string
+        RenewTokensResponse:
+            type: object
+            properties:
+                access:
+                    type: string
+                refresh:
+                    type: string
+                mfaRequired:
+                    type: boolean
+        Role:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                description:
+                    type: string
+                isSystem:
+                    type: boolean
+                isService:
+                    type: boolean
+                updated:
+                    type: string
+                    format: date-time
+                created:
+                    type: string
+                    format: date-time
+                rules:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Rule'
+        Rule:
+            type: object
+            properties:
+                id:
+                    type: string
+                roleId:
+                    type: string
+                service:
+                    type: string
+                namespace:
+                    type: string
+                resource:
+                    type: string
+                action:
+                    type: string
+                updated:
+                    type: string
+                    format: date-time
+                created:
+                    type: string
+                    format: date-time
+        SearchPoliciesRequest:
+            type: object
+            properties:
+                id:
+                    type: array
+                    items:
+                        type: string
+                service:
+                    type: array
+                    items:
+                        type: string
+                namespace:
+                    type: array
+                    items:
+                        type: string
+                resource:
+                    type: array
+                    items:
+                        type: string
+                action:
+                    type: array
+                    items:
+                        type: string
+                access:
+                    type: array
+                    items:
+                        enum:
+                            - POLICY_ACCESS_UNSPECIFIED
+                            - POLICY_ACCESS_PUBLIC
+                            - POLICY_ACCESS_PROTECTED
+                        type: string
+                        format: enum
+                requireMfa:
+                    type: array
+                    items:
+                        enum:
+                            - POLICY_REQUIRE_MFA_UNSPECIFIED
+                            - POLICY_REQUIRE_MFA_YES
+                            - POLICY_REQUIRE_MFA_NO
+                        type: string
+                        format: enum
+                tokenType:
+                    type: array
+                    items:
+                        enum:
+                            - POLICY_TOKEN_TYPE_UNSPECIFIED
+                            - POLICY_TOKEN_TYPE_ACCOUNT
+                            - POLICY_TOKEN_TYPE_SERVICE
+                            - POLICY_TOKEN_TYPE_ANY
+                        type: string
+                        format: enum
+                pagination:
+                    $ref: '#/components/schemas/SearchPoliciesRequest_Pagination'
+        SearchPoliciesRequest_Pagination:
+            type: object
+            properties:
+                page:
+                    type: integer
+                    format: uint32
+                limit:
+                    type: integer
+                    format: uint32
+                sortBy:
+                    type: string
+                descending:
+                    type: boolean
+        SearchPoliciesResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Policy'
+                pagination:
+                    $ref: '#/components/schemas/SearchPoliciesResponse_Pagination'
+        SearchPoliciesResponse_Pagination:
+            type: object
+            properties:
+                page:
+                    type: integer
+                    format: uint32
+                limit:
+                    type: integer
+                    format: uint32
+                sortBy:
+                    type: string
+                descending:
+                    type: boolean
+                total:
+                    type: string
+        SearchRolesRequest:
+            type: object
+            properties:
+                id:
+                    type: array
+                    items:
+                        type: string
+                name:
+                    type: array
+                    items:
+                        type: string
+                isSystem:
+                    type: boolean
+                isService:
+                    type: boolean
+        SearchRolesResponse:
+            type: object
+            properties:
+                roles:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Role'
+        SearchRulesRequest:
+            type: object
+            properties:
+                id:
+                    type: array
+                    items:
+                        type: string
+                roleId:
+                    type: array
+                    items:
+                        type: string
+                service:
+                    type: array
+                    items:
+                        type: string
+                namespace:
+                    type: array
+                    items:
+                        type: string
+                resource:
+                    type: array
+                    items:
+                        type: string
+                action:
+                    type: array
+                    items:
+                        type: string
+        SearchRulesResponse:
+            type: object
+            properties:
+                rules:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Rule'
+        SearchServiceTokensRequest:
+            type: object
+            properties:
+                id:
+                    type: array
+                    items:
+                        type: string
+                name:
+                    type: array
+                    items:
+                        type: string
+        SearchServiceTokensResponse:
+            type: object
+            properties:
+                tokens:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ServiceToken'
+        ServiceToken:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                roles:
+                    type: array
+                    items:
+                        type: string
+                description:
+                    type: string
+                created:
+                    type: string
+                    format: date-time
+        Session:
+            type: object
+            properties:
+                device:
+                    type: string
+                issued:
+                    type: string
+                metadata:
+                    $ref: '#/components/schemas/SessionMetadata'
+        SessionMetadata:
+            type: object
+            properties:
+                location:
+                    type: string
+                ip:
+                    type: string
+                userAgent:
+                    type: string
+                osFullName:
+                    type: string
+                osName:
+                    type: string
+                osVersion:
+                    type: string
+                platform:
+                    type: string
+                model:
+                    type: string
+                browserName:
+                    type: string
+                browserVersion:
+                    type: string
+                engineName:
+                    type: string
+                engineVersion:
+                    type: string
+        Status:
+            type: object
+            properties:
+                code:
+                    type: integer
+                    description: The status code, which should be an enum value of [google.rpc.Code][google.rpc.Code].
+                    format: int32
+                message:
+                    type: string
+                    description: A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the [google.rpc.Status.details][google.rpc.Status.details] field, or localized by the client.
+                details:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/GoogleProtobufAny'
+                    description: A list of messages that carry the error details.  There is a common set of message types for APIs to use.
+            description: 'The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors).'
+        TerminateTargetSessionRequest:
+            required:
+                - device
+            type: object
+            properties:
+                device:
+                    type: string
+        Token:
+            type: object
+            properties:
+                id:
+                    type: string
+                type:
+                    enum:
+                        - TOKEN_TYPE_UNSPECIFIED
+                        - TOKEN_TYPE_ACCOUNT
+                        - TOKEN_TYPE_SERVICE
+                    type: string
+                    format: enum
+                accountId:
+                    type: string
+                serviceId:
+                    type: string
+                device:
+                    type: string
+                roles:
+                    type: array
+                    items:
+                        type: string
+                mfaRequired:
+                    type: boolean
+                expires:
+                    type: string
+                    format: date-time
+                issued:
+                    type: string
+                    format: date-time
+                issuer:
+                    type: string
+                audience:
+                    type: array
+                    items:
+                        type: string
+        UpdatePolicyRequest_Data:
+            type: object
+            properties:
+                service:
+                    type: string
+                namespace:
+                    type: string
+                resource:
+                    type: string
+                action:
+                    type: string
+                access:
+                    enum:
+                        - POLICY_ACCESS_UNSPECIFIED
+                        - POLICY_ACCESS_PUBLIC
+                        - POLICY_ACCESS_PROTECTED
+                    type: string
+                    format: enum
+                requireMfa:
+                    enum:
+                        - POLICY_REQUIRE_MFA_UNSPECIFIED
+                        - POLICY_REQUIRE_MFA_YES
+                        - POLICY_REQUIRE_MFA_NO
+                    type: string
+                    format: enum
+                tokenType:
+                    enum:
+                        - POLICY_TOKEN_TYPE_UNSPECIFIED
+                        - POLICY_TOKEN_TYPE_ACCOUNT
+                        - POLICY_TOKEN_TYPE_SERVICE
+                        - POLICY_TOKEN_TYPE_ANY
+                    type: string
+                    format: enum
+        UpdateRoleRequest_Data:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                description:
+                    type: string
+                isSystem:
+                    type: boolean
+                isService:
+                    type: boolean
+        UpdateRuleRequest_Data:
+            type: object
+            properties:
+                roleId:
+                    type: string
+                service:
+                    type: string
+                namespace:
+                    type: string
+                resource:
+                    type: string
+                action:
+                    type: string
+    securitySchemes:
+        BearerAuth:
+            type: http
+            description: JWT bearer token
+            scheme: bearer
+            bearerFormat: JWT
+security:
+    - BearerAuth: []
+tags:
+    - name: PoliciesService
+    - name: RolesService
+    - name: SessionsService
+    - name: TokensService

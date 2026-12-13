@@ -1,0 +1,235 @@
+syntax = "proto3";
+
+package microcore.auth.service.v1;
+option go_package = "go.microcore.dev/auth-contract/gen/microcore/auth/service/v1;authservicev1";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "google/rpc/status.proto"; 
+import "google/rpc/error_details.proto";
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "microcore/controller/common/v1/annotations.proto";
+import "microcore/auth/common/v1/annotations.proto";
+
+service PoliciesService {
+  option (microcore.controller.common.v1.namespace) = "Policies";
+  option (microcore.controller.common.v1.http_routing_prefix) = "/auth/v1/policies";
+
+  rpc CreatePolicy (CreatePolicyRequest) returns (CreatePolicyResponse) {
+    option (microcore.controller.common.v1.resource) = "Policy";
+    option (microcore.controller.common.v1.action) = "Create";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/auth/v1/policies"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Create policy"
+    };
+  }
+
+  rpc UpdatePolicy (UpdatePolicyRequest) returns (google.protobuf.Empty) {
+    option (microcore.controller.common.v1.resource) = "Policy";
+    option (microcore.controller.common.v1.action) = "Update";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      patch: "/auth/v1/policies/{id}"
+      body: "data"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Update policy"
+    };
+  }
+
+  rpc SearchPolicies(SearchPoliciesRequest) returns (SearchPoliciesResponse) {
+    option (microcore.controller.common.v1.resource) = "Policy";
+    option (microcore.controller.common.v1.action) = "Search";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/auth/v1/policies/search"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Search policies"
+    };
+  }
+
+  rpc DeletePolicy(DeletePolicyRequest) returns (google.protobuf.Empty) {
+    option (microcore.controller.common.v1.resource) = "Policy";
+    option (microcore.controller.common.v1.action) = "Delete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      delete: "/auth/v1/policies/{id}"
+    };
+    
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Delete policy"
+    };
+  }
+}
+
+message Policy {
+  string id = 1;
+  string service = 2;
+  string namespace = 3;
+  string resource = 4;
+  string action = 5;
+  microcore.auth.common.v1.PolicyAccess access = 6;
+  microcore.auth.common.v1.PolicyRequireMfa require_mfa = 7;
+  microcore.auth.common.v1.PolicyTokenType token_type = 8;
+
+  google.protobuf.Timestamp updated = 101;
+  google.protobuf.Timestamp created = 100;
+}
+
+// Requests
+
+message CreatePolicyRequest {
+  string service = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  string namespace = 2
+    [(google.api.field_behavior) = REQUIRED];
+
+  string resource = 3
+    [(google.api.field_behavior) = REQUIRED];
+
+  string action = 4
+    [(google.api.field_behavior) = REQUIRED];
+
+  microcore.auth.common.v1.PolicyAccess access = 5
+    [(google.api.field_behavior) = REQUIRED];
+
+  microcore.auth.common.v1.PolicyRequireMfa require_mfa = 6
+    [(google.api.field_behavior) = REQUIRED];
+
+  microcore.auth.common.v1.PolicyTokenType token_type = 7
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message UpdatePolicyRequest {
+  message Data {
+    optional string service = 1
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional string namespace = 2
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional string resource = 3
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional string action = 4
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional microcore.auth.common.v1.PolicyAccess access = 5
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional microcore.auth.common.v1.PolicyRequireMfa require_mfa = 6
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional microcore.auth.common.v1.PolicyTokenType token_type = 7
+      [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  string id = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  Data data = 2
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message SearchPoliciesRequest {
+  message Pagination {
+    uint32 page = 1
+      [(google.api.field_behavior) = OPTIONAL];
+
+    uint32 limit = 2
+      [(google.api.field_behavior) = OPTIONAL];
+
+    string sort_by = 3
+      [(google.api.field_behavior) = OPTIONAL];
+
+    bool descending = 4
+      [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  repeated string id = 1
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated string service = 2
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated string namespace = 3
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated string resource = 4
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated string action = 5
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated microcore.auth.common.v1.PolicyAccess access = 6
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated microcore.auth.common.v1.PolicyRequireMfa require_mfa = 7
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated microcore.auth.common.v1.PolicyTokenType token_type = 8
+    [(google.api.field_behavior) = OPTIONAL];
+
+  Pagination pagination = 100
+    [(google.api.field_behavior) = OPTIONAL];
+}
+
+message DeletePolicyRequest {
+  string id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+// Responses
+
+message CreatePolicyResponse {
+  Policy policy = 1;
+}
+
+message SearchPoliciesResponse {
+  message Pagination {
+    uint32 page = 1;
+    uint32 limit = 2;
+    string sort_by = 3;
+    bool descending = 4;
+    uint64 total = 5;
+  }
+
+  repeated Policy items = 1;
+  Pagination pagination = 100;
+}

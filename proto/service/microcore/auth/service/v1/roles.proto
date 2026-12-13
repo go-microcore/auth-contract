@@ -1,0 +1,393 @@
+syntax = "proto3";
+
+package microcore.auth.service.v1;
+option go_package = "go.microcore.dev/auth-contract/gen/microcore/auth/service/v1;authservicev1";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+import "google/rpc/status.proto"; 
+import "google/rpc/error_details.proto";
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "microcore/controller/common/v1/annotations.proto";
+import "microcore/auth/common/v1/annotations.proto";
+import "microcore/auth/service/v1/tokens.proto";
+
+service RolesService {
+  option (microcore.controller.common.v1.namespace) = "Roles";
+  option (microcore.controller.common.v1.http_routing_prefix) = "/auth/v1/roles";
+
+  // Roles
+
+  rpc CreateRole (CreateRoleRequest) returns (CreateRoleResponse) {
+    option (microcore.controller.common.v1.resource) = "Role";
+    option (microcore.controller.common.v1.action) = "Create";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/auth/v1/roles"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Create role"
+    };
+  }
+
+  rpc SearchRoles (SearchRolesRequest) returns (SearchRolesResponse) {
+    option (microcore.controller.common.v1.resource) = "Role";
+    option (microcore.controller.common.v1.action) = "Search";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/auth/v1/roles/search"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Search roles"
+    };
+  }
+
+  rpc UpdateRole (UpdateRoleRequest) returns (google.protobuf.Empty) {
+    option (microcore.controller.common.v1.resource) = "Role";
+    option (microcore.controller.common.v1.action) = "Update";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      patch: "/auth/v1/roles/{id}"
+      body: "data"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Update role"
+    };
+  }
+
+  rpc DeleteRole (DeleteRoleRequest) returns (google.protobuf.Empty) {
+    option (microcore.controller.common.v1.resource) = "Role";
+    option (microcore.controller.common.v1.action) = "Delete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      delete: "/auth/v1/roles/{id}"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Delete role"
+    };
+  }
+
+  rpc AuthorizeRole (AuthorizeRoleRequest) returns (AuthorizeRoleResponse) {
+    option (microcore.controller.common.v1.resource) = "Role";
+    option (microcore.controller.common.v1.action) = "Authorize";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_NO,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/auth/v1/roles/authorize"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Authorize role"
+    };
+  }
+
+  // Rules
+
+  rpc CreateRule (CreateRuleRequest) returns (CreateRuleResponse) {
+    option (microcore.controller.common.v1.resource) = "Rule";
+    option (microcore.controller.common.v1.action) = "Create";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/auth/v1/roles/rules"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Create rule"
+    };
+  }
+
+  rpc SearchRules (SearchRulesRequest) returns (SearchRulesResponse) {
+    option (microcore.controller.common.v1.resource) = "Rule";
+    option (microcore.controller.common.v1.action) = "Search";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/auth/v1/roles/rules/search"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Search rules"
+    };
+  }
+
+  rpc UpdateRule (UpdateRuleRequest) returns (google.protobuf.Empty) {
+    option (microcore.controller.common.v1.resource) = "Rule";
+    option (microcore.controller.common.v1.action) = "Update";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      patch: "/auth/v1/roles/rules/{id}"
+      body: "data"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Update rule"
+    };
+  }
+
+  rpc DeleteRule (DeleteRuleRequest) returns (google.protobuf.Empty) {
+    option (microcore.controller.common.v1.resource) = "Rule";
+    option (microcore.controller.common.v1.action) = "Delete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      delete: "/auth/v1/roles/rules/{id}"
+    };
+    
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Delete rule"
+    };
+  }
+}
+
+message Role {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  bool is_system = 4;
+  bool is_service = 5;
+
+  google.protobuf.Timestamp updated = 101;
+  google.protobuf.Timestamp created = 100;
+  
+  repeated Rule rules = 200;
+}
+
+message Rule {
+  uint64 id = 1;
+  string role_id = 2;
+  string service = 3;
+  string namespace = 4;
+  string resource = 5;
+  string action = 6;
+
+  google.protobuf.Timestamp updated = 101;
+  google.protobuf.Timestamp created = 100;
+}
+
+// Requests
+
+message CreateRoleRequest {
+  string id = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  string name = 2
+    [(google.api.field_behavior) = REQUIRED];
+
+  string description = 3
+    [(google.api.field_behavior) = REQUIRED];
+
+  bool is_system = 4
+    [(google.api.field_behavior) = REQUIRED];
+
+  bool is_service = 5
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message SearchRolesRequest {
+  repeated string id = 1
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated string name = 2
+    [(google.api.field_behavior) = OPTIONAL];
+
+  optional bool is_system = 3
+    [(google.api.field_behavior) = OPTIONAL];
+
+  optional bool is_service = 4
+    [(google.api.field_behavior) = OPTIONAL];
+}
+
+message UpdateRoleRequest {
+  message Data {
+    optional string id = 1
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional string name = 2
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional string description = 3
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional bool is_system = 4
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional bool is_service = 5
+      [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  string id = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  Data data = 2
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message DeleteRoleRequest {
+  string id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message AuthorizeRoleRequest {
+  string service = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  string namespace = 2
+    [(google.api.field_behavior) = REQUIRED];
+
+  string resource = 3
+    [(google.api.field_behavior) = REQUIRED];
+
+  string action = 4
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CreateRuleRequest {
+  string role_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  string service = 2
+    [(google.api.field_behavior) = REQUIRED];
+
+  string namespace = 3
+    [(google.api.field_behavior) = REQUIRED];
+
+  string resource = 4
+    [(google.api.field_behavior) = REQUIRED];
+
+  string action = 5
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message SearchRulesRequest {
+  repeated uint64 id = 1
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated string role_id = 2
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated string service = 3
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated string namespace = 4
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated string resource = 5
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated string action = 6
+    [(google.api.field_behavior) = OPTIONAL];
+}
+
+message UpdateRuleRequest {
+  message Data {
+    optional string role_id = 1
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional string service = 2
+      [(google.api.field_behavior) = OPTIONAL];
+      
+    optional string namespace = 3
+      [(google.api.field_behavior) = OPTIONAL];
+      
+    optional string resource = 4
+      [(google.api.field_behavior) = OPTIONAL];
+      
+    optional string action = 5
+      [(google.api.field_behavior) = OPTIONAL];
+      
+  }
+
+  uint64 id = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  Data data = 2
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message DeleteRuleRequest {
+  uint64 id = 1;
+}
+
+// Responses
+
+message CreateRoleResponse {
+  Role role = 1;
+}
+
+message SearchRolesResponse {
+  repeated Role roles = 1;
+}
+
+message AuthorizeRoleResponse {
+  Token token = 1;
+}
+
+message CreateRuleResponse {
+  Rule rule = 1;
+}
+
+message SearchRulesResponse {
+  repeated Rule rules = 1;
+}

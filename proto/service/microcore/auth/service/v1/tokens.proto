@@ -1,0 +1,245 @@
+syntax = "proto3";
+
+package microcore.auth.service.v1;
+option go_package = "go.microcore.dev/auth-contract/gen/microcore/auth/service/v1;authservicev1";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+import "google/rpc/status.proto"; 
+import "google/rpc/error_details.proto";
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "microcore/controller/common/v1/annotations.proto";
+import "microcore/auth/common/v1/annotations.proto";
+import "microcore/auth/service/v1/sessions.proto";
+
+service TokensService {
+  option (microcore.controller.common.v1.namespace) = "Tokens";
+  option (microcore.controller.common.v1.http_routing_prefix) = "/auth/v1/tokens";
+
+  // Tokens
+
+  rpc IssueTokens (IssueTokensRequest) returns (IssueTokensResponse) {
+    option (microcore.controller.common.v1.resource) = "Token";
+    option (microcore.controller.common.v1.action) = "Issue";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/auth/v1/tokens"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Issues an access/refresh token pair on primary authentication"
+    };
+  }
+
+  rpc RenewTokens (RenewTokensRequest) returns (RenewTokensResponse) {
+    option (microcore.controller.common.v1.resource) = "Token";
+    option (microcore.controller.common.v1.action) = "Renew";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PUBLIC,
+    };
+
+    option (google.api.http) = {
+      post: "/auth/v1/tokens/renew"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Renew tokens"
+      security: {}
+    };
+  }
+
+  rpc ParseToken (google.protobuf.Empty) returns (ParseTokenResponse) {
+    option (microcore.controller.common.v1.resource) = "Token";
+    option (microcore.controller.common.v1.action) = "Parse";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      get: "/auth/v1/tokens/parse"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Parse token"
+    };
+  }
+  
+  // Service tokens
+
+  rpc IssueServiceToken (IssueServiceTokenRequest) returns (IssueServiceTokenResponse) {
+    option (microcore.controller.common.v1.resource) = "ServiceToken";
+    option (microcore.controller.common.v1.action) = "Issue";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/auth/v1/tokens/service"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Issue service token"
+    };
+  }
+
+  rpc SearchServiceTokens (SearchServiceTokensRequest) returns (SearchServiceTokensResponse) {
+    option (microcore.controller.common.v1.resource) = "ServiceToken";
+    option (microcore.controller.common.v1.action) = "Search";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/auth/v1/tokens/service/search"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Search service tokens"
+    };
+  }
+  
+  rpc DeleteServiceToken (DeleteServiceTokenRequest) returns (google.protobuf.Empty) {
+    option (microcore.controller.common.v1.resource) = "ServiceToken";
+    option (microcore.controller.common.v1.action) = "Delete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      delete: "/auth/v1/tokens/service/{id}"
+    };
+    
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Delete service token"
+    };
+  }
+}
+
+enum TokenType {
+  TOKEN_TYPE_UNSPECIFIED = 0;
+  TOKEN_TYPE_ACCOUNT = 1;
+  TOKEN_TYPE_SERVICE = 2;
+}
+
+message Token {
+  string id = 1;
+  TokenType type = 2;
+  optional uint64 account_id = 3;
+  optional string service_id = 4;
+  optional string device = 5;
+  repeated string roles = 6;
+  bool mfa_required = 7;
+  google.protobuf.Timestamp expires = 8;
+  google.protobuf.Timestamp issued = 9;
+  string issuer = 10;
+  repeated string audience = 11;
+}
+
+message ServiceToken {
+  string id = 1;
+  string name = 2;
+  repeated string roles = 3;
+  string description = 4;
+  google.protobuf.Timestamp created = 100;
+}
+
+// Requests
+
+message IssueTokensRequest {
+  uint64 account_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  repeated string roles = 2
+    [(google.api.field_behavior) = REQUIRED];
+
+  bool mfa_required = 3
+    [(google.api.field_behavior) = REQUIRED];
+
+  string device = 4
+    [(google.api.field_behavior) = REQUIRED];
+
+  SessionMetadata metadata = 5
+    [(google.api.field_behavior) = OPTIONAL];
+}
+
+message RenewTokensRequest {
+  string refresh_token = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message IssueServiceTokenRequest {
+  string name = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  repeated string roles = 2
+    [(google.api.field_behavior) = REQUIRED];
+
+  string description = 3
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message SearchServiceTokensRequest {
+  repeated string id = 1
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated string name = 2
+    [(google.api.field_behavior) = OPTIONAL];
+}
+
+message DeleteServiceTokenRequest {
+  string id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+// Responses
+
+message IssueTokensResponse {
+  string access = 1;
+  string refresh = 2;
+  bool mfa_required = 3;
+  bool new_device = 4;
+}
+
+message RenewTokensResponse {
+  string access = 1;
+  string refresh = 2;
+  bool mfa_required = 3;
+}
+
+message ParseTokenResponse {
+  Token token = 1;
+}
+
+message IssueServiceTokenResponse {
+  string secret = 1;
+  ServiceToken token = 2;
+}
+
+message SearchServiceTokensResponse {
+  repeated ServiceToken tokens = 1;
+}

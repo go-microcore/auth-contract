@@ -1,0 +1,130 @@
+syntax = "proto3";
+
+package microcore.auth.service.v1;
+option go_package = "go.microcore.dev/auth-contract/gen/microcore/auth/service/v1;authservicev1";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+import "google/rpc/status.proto"; 
+import "google/rpc/error_details.proto";
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "microcore/controller/common/v1/annotations.proto";
+import "microcore/auth/common/v1/annotations.proto";
+
+service SessionsService {
+  option (microcore.controller.common.v1.namespace) = "Sessions";
+  option (microcore.controller.common.v1.http_routing_prefix) = "/auth/v1/sessions";
+
+  rpc TerminateCurrentSession (google.protobuf.Empty) returns (google.protobuf.Empty) {
+    option (microcore.controller.common.v1.resource) = "Session";
+    option (microcore.controller.common.v1.action) = "TerminateCurrent";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      post: "/auth/v1/sessions/terminate"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Terminate current session"
+    };
+  }
+
+  rpc TerminateTargetSession (TerminateTargetSessionRequest) returns (google.protobuf.Empty) {
+    option (microcore.controller.common.v1.resource) = "Session";
+    option (microcore.controller.common.v1.action) = "TerminateTarget";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      post: "/auth/v1/sessions/terminate/device"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Terminate target session"
+    };
+  }
+
+  rpc TerminateAccountSessions (google.protobuf.Empty) returns (google.protobuf.Empty) {
+    option (microcore.controller.common.v1.resource) = "Session";
+    option (microcore.controller.common.v1.action) = "TerminateAccount";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      post: "/auth/v1/sessions/terminate/account"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Terminate account sessions"
+    };
+  }
+
+  rpc ListSessions (google.protobuf.Empty) returns (ListSessionsResponse) {
+    option (microcore.controller.common.v1.resource) = "Session";
+    option (microcore.controller.common.v1.action) = "List";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ACCOUNT,
+    };
+
+    option (google.api.http) = {
+      get: "/auth/v1/sessions"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "List account sessions"
+    };
+  }
+}
+
+message Session {
+  string device = 1;
+  string issued = 2;
+  SessionMetadata metadata = 3;
+}
+
+message SessionMetadata {
+  string location = 1;
+  string ip = 2;
+  string user_agent = 3;
+  string os_full_name = 4;
+  string os_name = 5;
+  string os_version = 6;
+  string platform = 7;
+  string model = 8;
+  string browser_name = 9;
+  string browser_version = 10;
+  string engine_name = 11;
+  string engine_version = 12;
+}
+
+// Requests
+
+message TerminateTargetSessionRequest {
+  string device = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+// Responses
+
+message ListSessionsResponse {
+  repeated Session sessions = 1;
+}

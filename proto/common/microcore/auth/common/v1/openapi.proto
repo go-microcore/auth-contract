@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package microcore.auth.common.v1;
+option go_package = "go.microcore.dev/auth-contract/gen/microcore/auth/common/v1;authcommonv1";
+
+import "gnostic/openapi/v3/annotations.proto";
+
+option (gnostic.openapi.v3.document) = {
+  info: {
+    title: "Microcore Auth Service"
+    version: "1.0.0"
+    description: "Centralized authorization and access control for the Microcore platform. Provides RBAC, policy enforcement, session governance, MFA requirements, and JWT and service token validation across distributed services.";
+    contact: {
+      name: "Microcore"
+      url: "https://microcore.dev"
+      email: "root@microcore.dev"
+    }
+  }
+  servers: {
+    url: "http://localhost:11100"
+    description: "Local development server"
+  }
+  components: {
+    security_schemes: {
+      additional_properties: {
+        name: "BearerAuth"
+        value: {
+          security_scheme: {
+            type: "http"
+            scheme: "bearer"
+            bearer_format: "JWT"
+            description: "JWT bearer token"
+          }
+        }
+      }
+    }
+  }
+  security: {
+    additional_properties: {
+      name: "BearerAuth"
+      value: {}
+    }
+  }
+};

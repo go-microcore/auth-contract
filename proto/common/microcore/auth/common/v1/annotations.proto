@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package microcore.auth.common.v1;
+option go_package = "go.microcore.dev/auth-contract/gen/microcore/auth/common/v1;authcommonv1";
+
+import "google/protobuf/descriptor.proto";
+
+message Policy {
+  PolicyAccess access = 1;
+  PolicyRequireMfa require_mfa = 2;
+  PolicyTokenType token_type = 3;
+}
+
+enum PolicyAccess {
+  POLICY_ACCESS_UNSPECIFIED = 0;
+  POLICY_ACCESS_PUBLIC = 1;
+  POLICY_ACCESS_PROTECTED = 2;
+}
+
+enum PolicyRequireMfa {
+  POLICY_REQUIRE_MFA_UNSPECIFIED = 0;
+  POLICY_REQUIRE_MFA_YES = 1;
+  POLICY_REQUIRE_MFA_NO = 2;
+}
+
+enum PolicyTokenType {
+  POLICY_TOKEN_TYPE_UNSPECIFIED = 0;
+  POLICY_TOKEN_TYPE_ACCOUNT = 1;
+  POLICY_TOKEN_TYPE_SERVICE = 2;
+  POLICY_TOKEN_TYPE_ANY = 3;
+}
+
+// Reserved field number range for Microcore Auth extensions: 77200–77299.
+
+extend google.protobuf.MethodOptions {
+  optional Policy policy = 77200;
+}
